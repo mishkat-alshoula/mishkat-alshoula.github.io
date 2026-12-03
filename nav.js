@@ -24,3 +24,22 @@ if(k==='home'&&!onGallery){e.preventDefault();var b=document.querySelector('head
 if(k==='games'){e.preventDefault();goto('الألعاب');}
 if(k==='units'){e.preventDefault();goto('الوحدات');}});
 })();
+(function(){
+var M={'تعلّم الأساسيات':5,'العمل على النص':6,'عالمي المتصل':7,'البرمجة بسكراتش':8,'عرضي التقديمي':9,'العمل على الأرقام':10,'الوسائط المتعددة':11,'مقدمة في علم الروبوت':12,'الذكاء الاصطناعي':13,'التعامل مع المستندات':6,'البرمجة والتفاعل في سكراتش':8,'التصميم ثلاثي الأبعاد':2,'جداول البيانات':10,'قواعد البيانات':3,'البرمجة باستخدام سكراتش':8};
+var s=document.createElement('style');
+s.textContent='.mk-hero{direction:rtl;margin:16px auto 6px;max-width:920px;padding:0 12px}.mk-hero div{position:relative;border-radius:20px;overflow:hidden;border:3px solid #d9b24c;box-shadow:0 14px 40px rgba(20,10,60,.35),0 0 0 6px rgba(255,255,255,.55)}.mk-hero img{display:block;width:100%;height:auto;animation:mkz 14s ease-in-out infinite alternate}@keyframes mkz{from{transform:scale(1)}to{transform:scale(1.04)}}.mk-hero div:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,240,190,.28) 50%,transparent 60%);background-size:250% 100%;animation:mks 6s linear infinite}@keyframes mks{from{background-position:150% 0}to{background-position:-100% 0}}';
+document.head.appendChild(s);
+function run(){
+ var m=document.querySelector('main.unitpage');var ex=document.querySelector('.mk-hero');
+ if(!m){if(ex)ex.remove();return;}
+ var h=m.querySelector('header.l-hero h1');if(!h)return;
+ var t=h.textContent.trim();
+ if(ex&&ex.getAttribute('data-t')===t&&ex.parentNode===m)return;
+ if(ex)ex.remove();
+ var n=M[t]||1;var nn=('0'+n).slice(-2);
+ var f=document.createElement('figure');f.className='mk-hero';f.setAttribute('data-t',t);f.style.margin='16px auto 6px';
+ f.innerHTML='<div><img alt="'+t+'" src="/gallery/'+n+'-g'+nn+'.jpg"></div>';
+ m.insertBefore(f,m.firstChild);
+}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();
+})();
